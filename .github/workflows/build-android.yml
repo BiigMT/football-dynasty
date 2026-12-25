@@ -22,7 +22,7 @@ jobs:
           channel: stable
 
       - name: Install unzip
-        run: sudo apt-get update && sudo apt-get install -y unzip
+        run: sudo apt-get update && sudo apt-get install -y unzip python3-cairosvg
 
       - name: Validate real-world football database
         run: python3 "$GITHUB_WORKSPACE/scripts/validate_real_world_data.py" "$GITHUB_WORKSPACE"
@@ -67,7 +67,6 @@ jobs:
 
       - name: Generate Football Dynasty launcher icons
         run: |
-          python3 -m pip install --user cairosvg
           python3 "$GITHUB_WORKSPACE/scripts/generate_launcher_icons.py" "$PROJECT_DIR/android"
 
       - name: Force and verify portrait orientation
