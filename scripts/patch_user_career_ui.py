@@ -1,5 +1,5 @@
-from pathlib import Path
 import sys
+from pathlib import Path
 root = Path(sys.argv[1])
 def patch(path, old, new):
     p=root/path
@@ -35,4 +35,19 @@ patch('lib/screens/match_screen.dart',"backgroundColor: const Color(0xFF101F31),
 patch('lib/screens/match_screen.dart',"colors: [Color(0xFF203D52), Color(0xFF101F31), Color(0xFF091522)],","colors: [Color(0xFF2E6F5E), Color(0xFF1E252E), Color(0xFF14191F)],")
 patch('lib/screens/match_screen.dart',"backgroundColor: const Color(0xFF203D52),","backgroundColor: const Color(0xFF1E252E),")
 patch('lib/screens/match_screen.dart',"dropdownColor: const Color(0xFF203D52),","dropdownColor: const Color(0xFF1E252E),")
-print('Applied the supplied slate/bone/terracotta/emerald/gold UI palette.')
+# Player career is the actual game entry point; manager mode stays inaccessible
+# until the post-retirement transition exists.
+patch('lib/app.dart',
+"import 'screens/shell_screen.dart';\nimport 'screens/start_screen.dart';",
+"import 'screens/become_legend_screen.dart';")
+patch('lib/app.dart',
+"    return game.career == null ? const StartScreen() : const ShellScreen();",
+"    return const BecomeLegendScreen();")
+# Keep the widget smoke test aligned with the player-first launch flow.
+patch('test/widget_test.dart',
+"import 'package:flutter_test/flutter_test.dart';",
+"import 'package:flutter_test/flutter_test.dart';\nimport 'package:shared_preferences/shared_preferences.dart';")
+patch('test/widget_test.dart',
+"  testWidgets('shows the save-slot menu when no career exists', (tester) async {\n    await tester.pumpWidget(FootballDynastyApp(store: MemorySaveStore()));\n    await tester.pumpAndSettle();\n    expect(find.text('Career saves'), findsOneWidget);\n    expect(find.text('New career'), findsWidgets);\n  });",
+"  testWidgets('opens player career creation before any manager career', (tester) async {\n    SharedPreferences.setMockInitialValues({});\n    await tester.pumpWidget(FootballDynastyApp(store: MemorySaveStore()));\n    await tester.pumpAndSettle();\n    expect(find.text('BECOME A LEGEND'), findsOneWidget);\n    expect(find.text('CREATE YOUR PLAYER'), findsOneWidget);\n    expect(find.text('START PLAYER CAREER'), findsOneWidget);\n    expect(find.text('Career saves'), findsNothing);\n  });")
+print('Applied player-first entry flow and supplied slate/bone/terracotta/emerald/gold palette.')
