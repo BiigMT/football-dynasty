@@ -27,13 +27,13 @@ if 'shared_preferences:' not in pubspec_text:
     pubspec.write_text(pubspec_text, encoding='utf-8')
 
 write('lib/domain/player_career.dart', r"""class PlayerCareer {
-  String name, nationality, position, club;
+  String name, nationality, position, club, preferredFoot;
   int age, overall, appearances, goals, assists, trainingPoints;
   double lastRating;
   Map<String, int> attributes, focus;
   List<double> recentRatings;
 
-  PlayerCareer({required this.name, required this.nationality, required this.position,
+  PlayerCareer({required this.name, required this.nationality, required this.position, required this.preferredFoot,
     this.club = 'Kafue FC', this.age = 18, this.overall = 60, this.appearances = 0,
     this.goals = 0, this.assists = 0, this.trainingPoints = 2, this.lastRating = 6.0,
     Map<String,int>? attributes, Map<String,int>? focus, List<double>? recentRatings})
@@ -41,14 +41,14 @@ write('lib/domain/player_career.dart', r"""class PlayerCareer {
       focus = focus ?? {'Shooting':0,'Passing':0,'Dribbling':0,'Defense':0,'Speed':0,'Stamina':0},
       recentRatings = recentRatings ?? [];
 
-  Map<String,dynamic> toJson() => {'name':name,'nationality':nationality,'position':position,
+  Map<String,dynamic> toJson() => {'name':name,'nationality':nationality,'position':position,'preferredFoot':preferredFoot,
     'club':club,'age':age,'overall':overall,'appearances':appearances,'goals':goals,
     'assists':assists,'trainingPoints':trainingPoints,'lastRating':lastRating,
     'attributes':attributes,'focus':focus,'recentRatings':recentRatings};
 
   factory PlayerCareer.fromJson(Map<String,dynamic> j) => PlayerCareer(
     name:j['name'] as String? ?? 'New Player', nationality:j['nationality'] as String? ?? 'Zambia',
-    position:j['position'] as String? ?? 'ST', club:j['club'] as String? ?? 'Kafue FC',
+    position:j['position'] as String? ?? 'ST', preferredFoot:j['preferredFoot'] as String? ?? 'Right', club:j['club'] as String? ?? 'Kafue FC',
     age:j['age'] as int? ?? 18, overall:j['overall'] as int? ?? 60,
     appearances:j['appearances'] as int? ?? 0, goals:j['goals'] as int? ?? 0,
     assists:j['assists'] as int? ?? 0, trainingPoints:j['trainingPoints'] as int? ?? 2,
@@ -118,7 +118,7 @@ class _BecomeLegendScreenState extends State<BecomeLegendScreen> {
   final name=TextEditingController();
   PlayerCareer? player;
   bool loading=true, busy=false;
-  String position='ST', nationality='Zambia', report='';
+  String position='ST', nationality='Zambia', preferredFoot='Right', report='';
 
   @override void initState(){super.initState();load();}
   @override void dispose(){name.dispose();super.dispose();}
@@ -135,7 +135,7 @@ class _BecomeLegendScreenState extends State<BecomeLegendScreen> {
   }
   Future<void> createPlayer() async {
     if(name.text.trim().isEmpty)return;
-    setState(()=>player=PlayerCareer(name:name.text.trim(),nationality:nationality,position:position));
+    setState(()=>player=PlayerCareer(name:name.text.trim(),nationality:nationality,position:position,preferredFoot:preferredFoot));
     await save();
   }
   void adjust(String key,int delta){
@@ -174,9 +174,13 @@ class _BecomeLegendScreenState extends State<BecomeLegendScreen> {
       items:const ['Zambia','South Africa','Nigeria','Ghana','England','France','Brazil','Argentina'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),
       onChanged:(v)=>setState(()=>nationality=v??'Zambia')),
     const SizedBox(height:12),
-    DropdownButtonFormField<String>(value:position,decoration:const InputDecoration(labelText:'Position'),
-      items:const ['ST','CF','CAM','CM','CDM','LW','RW','CB','LB','RB','GK'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),
+    DropdownButtonFormField<String>(value:position,decoration:const InputDecoration(labelText:'Primary playing position'),
+      items:const {'GK':'Goalkeeper','RB':'Right Back','CB':'Centre Back','LB':'Left Back','CDM':'Defensive Midfielder','CM':'Central Midfielder','CAM':'Attacking Midfielder','RW':'Right Winger','LW':'Left Winger','CF':'Centre Forward','ST':'Striker'}.entries.map((e)=>DropdownMenuItem(value:e.key,child:Text(e.key+' • '+e.value))).toList(),
       onChanged:(v)=>setState(()=>position=v??'ST')),
+    const SizedBox(height:12),
+    DropdownButtonFormField<String>(value:preferredFoot,decoration:const InputDecoration(labelText:'Preferred foot'),
+      items:const ['Right','Left','Both'].map((v)=>DropdownMenuItem(value:v,child:Text(v))).toList(),
+      onChanged:(v)=>setState(()=>preferredFoot=v??'Right')),
     const SizedBox(height:20),
     FilledButton(onPressed:createPlayer,style:FilledButton.styleFrom(backgroundColor:cyan,foregroundColor:Colors.black),
       child:const Text('START PLAYER CAREER')),
@@ -193,7 +197,7 @@ class _BecomeLegendScreenState extends State<BecomeLegendScreen> {
           const SizedBox(width:12),Expanded(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
             Text(p.name.toUpperCase(),style:const TextStyle(fontSize:18,fontWeight:FontWeight.w900)),
             Text('§{p.club} • §{p.position} • §{p.age} yrs',style:const TextStyle(color:Colors.white70,fontSize:11)),
-            Text(p.nationality,style:const TextStyle(color:cyan,fontSize:10)),
+            Text(p.nationality+' • '+p.preferredFoot+' foot',style:const TextStyle(color:cyan,fontSize:10)),
           ])),
           Column(children:[const Text('OVR',style:TextStyle(color:Colors.white54,fontSize:10)),
             Text('§{p.overall}',style:const TextStyle(color:cyan,fontSize:29,fontWeight:FontWeight.w900))]),

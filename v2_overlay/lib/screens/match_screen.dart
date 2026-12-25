@@ -9,7 +9,8 @@ import '../widgets/common.dart';
 
 class MatchScreen extends StatefulWidget {
   final MatchResult result;
-  const MatchScreen({super.key, required this.result});
+  final bool startAtFullTime;
+  const MatchScreen({super.key, required this.result, this.startAtFullTime = false});
   @override
   State<MatchScreen> createState() => _MatchScreenState();
 }
@@ -29,7 +30,7 @@ class _MatchScreenState extends State<MatchScreen> {
   List<MatchEvent> get events => widget.result.events;
   bool get finished => shown >= events.length;
   @override
-  void initState() { super.initState(); activeHomeXI = List<String>.from(widget.result.homeXI); activeAwayXI = List<String>.from(widget.result.awayXI); _tick(); }
+  void initState() { super.initState(); activeHomeXI = List<String>.from(widget.result.homeXI); activeAwayXI = List<String>.from(widget.result.awayXI); if (widget.startAtFullTime) { shown = widget.result.events.length; } else { _tick(); } }
   void _tick() {
     timer?.cancel();
     timer = Timer.periodic(Duration(milliseconds: fast ? 180 : 800), (_) {
@@ -193,10 +194,11 @@ class _MatchScreenState extends State<MatchScreen> {
     final homeAttacking = visible.isEmpty || visible.last.clubId == r.homeId;
     final ballLane = visible.isEmpty ? 0.0 : (homeAttacking ? .34 : -.34);
     final ballDepth = ((minute * 13) % 70) / 100 - .35;
-    return Scaffold(
+    return PopScope(
+      canPop: finished,
+      child: Scaffold(
       appBar: AppBar(title: const Text('MATCH CENTRE'), actions: [
         if (!finished) IconButton(onPressed: () { setState(() => fast = !fast); _tick(); }, icon: Icon(fast ? Icons.speed : Icons.fast_forward)),
-        if (!finished) IconButton(onPressed: () { timer?.cancel(); setState(() => shown = events.length); }, icon: const Icon(Icons.skip_next)),
       ]),
       body: Column(children: [
         Container(
@@ -343,7 +345,7 @@ class _MatchScreenState extends State<MatchScreen> {
         ])),
         if (finished) Padding(padding: const EdgeInsets.all(14), child: SizedBox(width: double.infinity, child: FilledButton(onPressed: () => Navigator.pop(context), child: const Text('CONTINUE')))),
       ]),
-    );
+    ));
   }
 }
 class _Team extends StatelessWidget {

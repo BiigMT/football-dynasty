@@ -206,8 +206,21 @@ class DashboardScreen extends StatelessWidget {
           style: const TextStyle(fontSize: 9, color: Colors.white54, letterSpacing: 1.5)),
         const SizedBox(height: 14),
         SizedBox(width: double.infinity, height: 48, child: FilledButton.icon(
-          onPressed: () { final result = game.playMatchday(); if (result != null) {
-            Navigator.push(context, MaterialPageRoute(builder: (_) => MatchScreen(result: result))); } },
+          onPressed: () async {
+            final quickSim = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
+              title: const Text('MATCH DAY'),
+              content: const Text('The match is always simulated automatically. Choose whether to watch the match events or go straight to the full-time result.'),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('WATCH MATCH')),
+                FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('QUICK SIM')),
+              ],
+            ));
+            if (quickSim == null) return;
+            final result = game.playMatchday();
+            if (result != null && context.mounted) {
+              Navigator.push(context, MaterialPageRoute(builder: (_) => MatchScreen(result: result, startAtFullTime: quickSim)));
+            }
+          },
           icon: const Icon(Icons.play_arrow_rounded), label: const Text('KICK OFF', style: TextStyle(fontWeight: FontWeight.w900, letterSpacing: 1.3)))),
         TextButton(onPressed: () async {
           final ok = await confirm(context, 'Simulate season?', 'Plays every remaining matchday using your current tactics and lineup.', action: 'Simulate');
