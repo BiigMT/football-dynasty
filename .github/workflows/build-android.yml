@@ -65,6 +65,11 @@ jobs:
         working-directory: ${{ env.PROJECT_DIR }}
         run: flutter create --platforms=android .
 
+      - name: Generate Football Dynasty launcher icons
+        run: |
+          python3 -m pip install --user cairosvg
+          python3 "$GITHUB_WORKSPACE/scripts/generate_launcher_icons.py" "$PROJECT_DIR/android"
+
       - name: Force and verify portrait orientation
         run: python3 "$GITHUB_WORKSPACE/scripts/force_portrait.py" "$PROJECT_DIR"
 
@@ -87,4 +92,4 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/build/app/outputs/flutter-apk/app-release.apk
           retention-days: 30
 
-# Rebuild after dashboard patch compatibility fix.
+# Launcher artwork is generated from assets/branding/football_dynasty_icon.svg on every build.
