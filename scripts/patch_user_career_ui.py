@@ -1,0 +1,38 @@
+from pathlib import Path
+import sys
+root = Path(sys.argv[1])
+def patch(path, old, new):
+    p=root/path
+    s=p.read_text(encoding='utf-8')
+    if new in s: return
+    if old not in s: raise SystemExit(f'UI patch anchor missing: {path}: {old[:50]!r}')
+    p.write_text(s.replace(old,new,1),encoding='utf-8')
+patch('lib/theme/app_theme.dart',
+"""  static const navy = Color(0xFF08111D);
+  static const panel = Color(0xFF111F30);
+  static const panelLight = Color(0xFF1B3045);
+  // The Dynasty interface now uses electric cyan as its signature accent.
+  static const green = Color(0xFF00E5FF);
+  static const gold = Color(0xFFFFC857);
+  static const muted = Color(0xFF91A2B7);""",
+"""  // Palette supplied in Pitch & Legacy: player career, match and retirement UI.
+  static const navy = Color(0xFF14191F);
+  static const panel = Color(0xFF1E252E);
+  static const panelLight = Color(0xFF2F3947);
+  static const green = Color(0xFF2E6F5E);
+  static const gold = Color(0xFFD4A373);
+  static const muted = Color(0xFF9AA5B4);
+  static const bone = Color(0xFFE8DFD1);
+  static const terracotta = Color(0xFFD95D39);
+  static const pitchTurf = Color(0xFF1A3A31);
+  static const pitchStripe = Color(0xFF1E4238);""")
+patch('lib/screens/become_legend_screen.dart',"  static const cyan=Color(0xFF00F0FF);","  static const cyan=Color(0xFFD95D39); // supplied terracotta accent")
+patch('lib/screens/become_legend_screen.dart',"backgroundColor:const Color(0xFF090B0E),","backgroundColor:const Color(0xFF14191F),")
+patch('lib/screens/become_legend_screen.dart',"appBar:AppBar(backgroundColor:const Color(0xFF090B0E),","appBar:AppBar(backgroundColor:const Color(0xFF1E252E),")
+patch('lib/screens/become_legend_screen.dart',"gradient:const LinearGradient(colors:[Color(0xFF173B49),Color(0xFF111923)]),","gradient:const LinearGradient(colors:[Color(0xFF2E6F5E),Color(0xFF1E252E)]),")
+patch('lib/screens/become_legend_screen.dart',"Text('This is a separate player-career save. Manager Career progress is not changed.',","Text('PLAYER CAREER • BUILD YOUR LEGACY',")
+patch('lib/screens/match_screen.dart',"backgroundColor: const Color(0xFF101F31),","backgroundColor: const Color(0xFF1E252E),")
+patch('lib/screens/match_screen.dart',"colors: [Color(0xFF203D52), Color(0xFF101F31), Color(0xFF091522)],","colors: [Color(0xFF2E6F5E), Color(0xFF1E252E), Color(0xFF14191F)],")
+patch('lib/screens/match_screen.dart',"backgroundColor: const Color(0xFF203D52),","backgroundColor: const Color(0xFF1E252E),")
+patch('lib/screens/match_screen.dart',"dropdownColor: const Color(0xFF203D52),","dropdownColor: const Color(0xFF1E252E),")
+print('Applied the supplied slate/bone/terracotta/emerald/gold UI palette.')
