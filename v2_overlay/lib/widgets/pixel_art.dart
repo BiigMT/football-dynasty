@@ -28,7 +28,6 @@ class _PixelPlayerPainter extends CustomPainter {
 class PixelStadiumBanner extends StatelessWidget {
  final String title,subtitle; const PixelStadiumBanner({super.key,required this.title,required this.subtitle});
  @override Widget build(BuildContext context)=>Container(height:158,decoration:BoxDecoration(borderRadius:BorderRadius.circular(14),color:fdNight,border:Border.all(color:fdGold.withOpacity(.3))),child:ClipRRect(borderRadius:BorderRadius.circular(14),child:CustomPaint(painter:_StadiumPainter(),child:Padding(padding:const EdgeInsets.all(13),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(color:fdBone,fontSize:16,fontWeight:FontWeight.w900,shadows:[Shadow(color:Colors.black,blurRadius:5)])),const Spacer(),Text(subtitle,style:const TextStyle(color:fdGold,fontSize:9,fontWeight:FontWeight.w900,letterSpacing:1))])))));
- }
 }
 class _StadiumPainter extends CustomPainter {
  @override void paint(Canvas c,Size s){final p=Paint();p.color=const Color(0xFF293844);c.drawRect(Rect.fromLTWH(0,0,s.width,s.height*.55),p);p.color=const Color(0xFF53606A);c.drawRect(Rect.fromLTWH(0,s.height*.16,s.width,s.height*.24),p);
