@@ -35,4 +35,19 @@ if anchor not in s:
 else:
     s=s.replace(anchor,insert,1)
 p.write_text(s,encoding='utf-8')
-print('Pixel career hub and playable pixel match connected.')
+# Convert squad portrait cards to the same block-art player sprites.
+sq=root/'lib/screens/squad_screen.dart'
+if sq.exists():
+    q=sq.read_text(encoding='utf-8')
+    q=q.replace("import '../widgets/player_avatar_painter.dart';","import '../widgets/pixel_art.dart';")
+    q=q.replace("ProceduralPlayerAvatar(playerName:p.name,jerseyColor:Color(career.userClub.colorValue),size:58)","PixelPlayerSprite(kit:Color(career.userClub.colorValue),number:p.number,scale:.52)")
+    sq.write_text(q,encoding='utf-8')
+# Give the agent screen a pixel player identity while retaining its contract controls.
+ag=root/'lib/screens/agent_contracts_screen.dart'
+if ag.exists():
+    a=ag.read_text(encoding='utf-8')
+    if "pixel_art.dart" not in a:
+        a="import '../widgets/pixel_art.dart';\\n"+a
+    a=a.replace("CircleAvatar(radius:27,backgroundColor:green,child:Icon(Icons.person_outline,color:bone,size:30))","const PixelPlayerSprite(kit:green,number:10,scale:.48)")
+    ag.write_text(a,encoding='utf-8')
+print('Pixel career hub, squad, agent identity and playable pixel match connected.')
