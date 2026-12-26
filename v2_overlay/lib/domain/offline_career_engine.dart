@@ -81,7 +81,7 @@ class OfflineCareerEngine {
   }
 
   double playTextMatch({required int shots,required int keyPasses,required int tackles,required int errors,required int minutes}) {
-    final raw=6.0+shots*.12+keyPasses*.16+tackles*.10+confidence/100*.25-errors*.28+(minutes>=75?.15:0);
+    final raw=6.0+shots*.12+keyPasses*.16+tackles*.10+confidence/100*.25-errors*.28+(minutes >= 75 ? .15 : 0);
     final rating=(raw.clamp(4.0,10.0)*10).round()/10;
     appearances++; totalRatingTenths+=(rating*10).round();
     stamina=max(20,stamina-max(8,minutes~/5));
