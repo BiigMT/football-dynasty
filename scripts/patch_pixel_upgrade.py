@@ -40,7 +40,7 @@ sq=root/'lib/screens/squad_screen.dart'
 if sq.exists():
     q=sq.read_text(encoding='utf-8')
     q=q.replace("import '../widgets/player_avatar_painter.dart';","import '../widgets/pixel_art.dart';")
-    q=q.replace("ProceduralPlayerAvatar(playerName:p.name,jerseyColor:Color(career.userClub.colorValue),size:58)","PixelPlayerSprite(kit:Color(career.userClub.colorValue),number:p.number,scale:.52)")
+    q=q.replace("ProceduralPlayerAvatar(playerName:p.name,jerseyColor:Color(career.userClub.colorValue),size:58)","PixelPlayerSprite(kit:Color(career.userClub.colorValue),number:10,scale:.52)")
     sq.write_text(q,encoding='utf-8')
 # Give the agent screen a pixel player identity while retaining its contract controls.
 ag=root/'lib/screens/agent_contracts_screen.dart'
