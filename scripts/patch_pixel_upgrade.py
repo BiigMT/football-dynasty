@@ -47,7 +47,7 @@ ag=root/'lib/screens/agent_contracts_screen.dart'
 if ag.exists():
     a=ag.read_text(encoding='utf-8')
     if "pixel_art.dart" not in a:
-        a="import '../widgets/pixel_art.dart';\\n"+a
+        a="import '../widgets/pixel_art.dart';\n"+a
     a=a.replace("CircleAvatar(radius:27,backgroundColor:green,child:Icon(Icons.person_outline,color:bone,size:30))","const PixelPlayerSprite(kit:green,number:10,scale:.48)")
     ag.write_text(a,encoding='utf-8')
 print('Pixel career hub, squad, agent identity and playable pixel match connected.')
