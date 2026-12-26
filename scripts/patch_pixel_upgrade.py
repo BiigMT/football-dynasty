@@ -9,7 +9,7 @@ if imp not in s:
     if anchor not in s: raise SystemExit('pixel import anchor missing')
     s=s.replace(anchor,anchor+"\n"+imp,1)
 # Keep the legacy title string so existing navigation/widget tests remain valid.
-s=s.replace("title:const Text('PLAYER CAREER HUB',style:TextStyle(fontWeight:FontWeight.w900))","title:const Text('BECOME A LEGEND',style:TextStyle(fontWeight:FontWeight.w900))")
+s=s.replace("PLAYER CAREER HUB","BECOME A LEGEND")
 # Add a pixel-art stadium/player hero and playable match launch to the existing career page.
 anchor="      const SizedBox(height:12),\n      Row(children:[metric('APPS'"
 insert="""      const SizedBox(height:12),
