@@ -27,8 +27,8 @@ class _AgentContractsScreenState extends State<AgentContractsScreen> {
  Wrap(spacing:6,children:[for(int i=0;i<3;i++)ChoiceChip(label:Text(['Accept','Ask for more','Signing bonus'][i]),selected:choice==i,onSelected:(_)=>setState(()=>choice=i),selectedColor:terracotta,backgroundColor:bg,labelStyle:const TextStyle(color:bone,fontSize:10))]),
  if(notice.isNotEmpty)Text(notice,style:const TextStyle(color:gold,fontSize:11)),const SizedBox(height:8),SizedBox(width:double.infinity,child:FilledButton(style:FilledButton.styleFrom(backgroundColor:terracotta,foregroundColor:bone),onPressed:()=>setState(()=>notice=choice<0?'Choose a negotiation approach first.':choice==0?'Offer accepted in this career scenario.':'Counter-offer submitted. Club patience reduced slightly.'),child:const Text('SUBMIT COUNTER-OFFER')))])),
  const SizedBox(height:10),const Text('Illustrative in-game offer • not a live club bid',textAlign:TextAlign.center,style:TextStyle(color:Colors.white38,fontSize:9))];
- List<Widget> sponsors()=>[box(const Text('SPONSORSHIP DESK\nBoot deal • K2,500 signing bonus\nPerformance bonus: K250 per goal contribution',style:TextStyle(color:bone,height:1.8)))];
- List<Widget> rumors()=>[box(const Text('DRESSING-ROOM TALK\n“Scouts have been asking about your recent form.”\nA strong run of ratings could attract interest from bigger clubs.',style:TextStyle(color:bone,height:1.8)))];
+ List<Widget> sponsors()=>[box(const Text('SPONSORSHIP DESK\\nBoot deal • K2,500 signing bonus\\nPerformance bonus: K250 per goal contribution',style:TextStyle(color:bone,height:1.8)))];
+ List<Widget> rumors()=>[box(const Text('DRESSING-ROOM TALK\\n“Scouts have been asking about your recent form.”\\nA strong run of ratings could attract interest from bigger clubs.',style:TextStyle(color:bone,height:1.8)))];
 }
 """,encoding='utf-8')
 p2=root/'lib/screens/become_legend_screen.dart'
